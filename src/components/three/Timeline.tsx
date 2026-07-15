@@ -18,7 +18,7 @@ export interface TimelineInterface {
 
 const Timeline = forwardRef<TimelineInterface, Props>(function Timeline(
   { count = 5000 },
-  ref
+  ref,
 ) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [progress, setProgress] = useState(0);
@@ -63,7 +63,7 @@ const Timeline = forwardRef<TimelineInterface, Props>(function Timeline(
     points.push([0, -120, 50]);
 
     return new THREE.CatmullRomCurve3(
-      points.map((p) => new THREE.Vector3(...p))
+      points.map((p) => new THREE.Vector3(...p)),
     );
   }, []);
 
@@ -169,6 +169,7 @@ const Timeline = forwardRef<TimelineInterface, Props>(function Timeline(
         // wireframe
         emissive="#004444" // Emit light from material
         emissiveIntensity={0.1}
+        opacity={0}
         // transparent
         // opacity={0.9}
       />
